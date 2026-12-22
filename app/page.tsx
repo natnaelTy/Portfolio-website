@@ -50,7 +50,14 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground relative">
       <nav className="fixed left-8 top-1/2 -translate-y-1/2 z-10 hidden lg:block">
         <div className="flex flex-col gap-4">
-          {["intro", "techstack", "projects", "connect"].map((section) => (
+          {[
+            "intro",
+            "techstack",
+            "projects",
+            "experience",
+            "education",
+            "connect",
+          ].map((section) => (
             <button
               key={section}
               onClick={() =>
@@ -176,6 +183,7 @@ export default function Home() {
                     "Postman",
                     "Langflow",
                     "Ollama",
+                    "Jest",
                   ],
                 },
               ].map((stack, index) => (
@@ -279,7 +287,6 @@ export default function Home() {
                     "Langflow",
                   ],
                   status: "Paused",
-                  preview: "https://example.com/bekur",
                 },
                 {
                   image: "./images/dvora.png",
@@ -374,32 +381,130 @@ export default function Home() {
                           </span>
                         ))}
                       </div>
-                      <Link
-                        href={project.preview}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={` ${
-                          project.status === "Paused"
-                            ? "hidden"
-                            : "inline-flex"
-                        } items-center gap-2 w-fit px-4 py-2 text-sm border border-border rounded-md hover:border-muted-foreground/50 hover:bg-muted/50 transition-colors duration-300 mt-3 `}
-                      >
-                        Preview
-                        <svg
-                          className="w-4 h-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
+                      {project.preview && (
+                        <Link
+                          href={project.preview}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 w-fit px-4 py-2 text-sm border border-border rounded-md hover:border-muted-foreground/50 hover:bg-muted/50 transition-colors duration-300 mt-3"
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M5 12h14M13 5l7 7-7 7"
-                          />
-                        </svg>
-                      </Link>
+                          Preview
+                          <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M5 12h14M13 5l7 7-7 7"
+                            />
+                          </svg>
+                        </Link>
+                      )}
                     </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="experience"
+          ref={(el) => {
+            sectionsRef.current[3] = el;
+          }}
+          className="lg:min-h-screen py-20 sm:py-32 opacity-0"
+        >
+          <div className="space-y-12 sm:space-y-16">
+            <h2 className="text-3xl sm:text-4xl font-light">Experience</h2>
+
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-2">
+              {[
+                {
+                  title: "Full Stack Developer",
+                  company: "iZone Technologies",
+                  location: "Hawassa, Ethiopia",
+                  dates: "July 7 – October 12, 2026",
+                  description:
+                    "Full stack development with a focus on front-end.",
+                },
+                {
+                  title: "Full Stack Developer",
+                  company: "CTech Technologies",
+                  location: "Hawassa, Ethiopia",
+                  dates: "January 3 – April 4, 2025",
+                  description:
+                    "Full stack development across both back-end and front-end.",
+                },
+              ].map((job) => (
+                <div
+                  key={job.company}
+                  className="group p-6 sm:p-8 border border-border rounded-lg hover:border-muted-foreground/50 transition-all duration-500 hover:shadow-lg"
+                >
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-medium">
+                        {job.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {job.company}, {job.location}
+                      </p>
+                    </div>
+                    <p className="text-sm text-muted-foreground font-mono">
+                      {job.dates}
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {job.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="education"
+          ref={(el) => {
+            sectionsRef.current[4] = el;
+          }}
+          className="lg:min-h-screen py-20 sm:py-32 opacity-0"
+        >
+          <div className="space-y-12 sm:space-y-16">
+            <h2 className="text-3xl sm:text-4xl font-light">Education</h2>
+
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-2">
+              {[
+                {
+                  field: "Computer Science",
+                  level: "4th-year student",
+                  university: "Infolink University",
+                  graduation: "Expected graduation 2027",
+                },
+              ].map((study) => (
+                <div
+                  key={study.field}
+                  className="group p-6 sm:p-8 border border-border rounded-lg hover:border-muted-foreground/50 transition-all duration-500 hover:shadow-lg"
+                >
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-medium">
+                        {study.field}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {study.university}
+                      </p>
+                    </div>
+                    <p className="text-sm text-muted-foreground font-mono">
+                      {study.graduation}
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {study.level}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -410,7 +515,7 @@ export default function Home() {
         <section
           id="connect"
           ref={(el) => {
-            sectionsRef.current[3] = el;
+            sectionsRef.current[5] = el;
           }}
           className="py-20 sm:py-32 opacity-0"
         >
@@ -460,7 +565,7 @@ export default function Home() {
                   {
                     name: "GitHub",
                     handle: "@natnaelTy",
-                    url: "https://github.com/natnaelTy?tab=overview&from=2025-12-01&to=2025-12-03",
+                    url: "https://github.com/natnaelTy",
                   },
                   {
                     name: "X",
@@ -475,7 +580,7 @@ export default function Home() {
                   {
                     name: "Phone",
                     handle: "+251975329588",
-                    url: "#",
+                    url: "tel:+251975329588",
                   },
                 ].map((social) => (
                   <Link
